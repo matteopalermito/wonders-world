@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="_7WonderOfWorld.SettingsPage"
+             Title="Options">
+
+    <Grid Padding="20" RowDefinitions="Auto,*" RowSpacing="15">
+
+        <Label Grid.Row="0"
+               Text="Disable the wonders you have already visited: they will no longer appear in the suggestions."
+               FontSize="16" />
+
+        <CollectionView Grid.Row="1" x:Name="WondersCollectionView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,8" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="{Binding Wonder.Name}" FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding Wonder.Country}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding IsVisited}"
+                                Toggled="OnVisitedToggled"
+                                VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

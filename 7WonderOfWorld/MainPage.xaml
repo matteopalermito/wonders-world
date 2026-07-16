@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="_7WonderOfWorld.MainPage"
+             Title="Search period">
+
+    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="15">
+
+        <Label Grid.Row="0"
+               Text="Select your travel period to discover which wonders of the world are recommended."
+               FontSize="16" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="From" FontAttributes="Bold" />
+                <DatePicker x:Name="FromDatePicker" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1">
+                <Label Text="To" FontAttributes="Bold" />
+                <DatePicker x:Name="ToDatePicker" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <Button Grid.Row="2"
+                Text="Find recommended wonders"
+                Clicked="OnSearchClicked" />
+
+        <Label Grid.Row="3"
+               x:Name="ResultsInfoLabel"
+               FontAttributes="Italic"
+               Text="" />
+
+        <CollectionView Grid.Row="4" x:Name="ResultsCollectionView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,5" Padding="12" StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" FontSize="18" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding Country}" FontSize="13" TextColor="Gray" />
+                            <Label Grid.Row="2" Grid.Column="0" Text="{Binding CategoryLabel}" FontSize="12" TextColor="Gray" />
+                            <Label Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Text="{Binding StarsText}" FontSize="20" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
